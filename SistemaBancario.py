@@ -4,8 +4,6 @@ limite = 500
 historico = ""
 numero_saques=0
 LIMITE_SAQUES=3
- 
-print("uhuuuuuuuuuuuuuuuuu")
 
 def deposito(valor):
     global saldo
@@ -14,15 +12,17 @@ def deposito(valor):
     if valor <= 0:
         print("Não é posivel depositar valores negativos")
     else:
-      saldo += valor
-      historico += f"Deposito:R${valor:.2f}\n"
+        print("Deposito concluido")
+        saldo += valor
+        print("========================")
+        historico += f"Deposito:R${valor:.2f}\n"
     return saldo
 
 def saque(valor):
     global saldo
     global numero_saques
     global historico
-    if saldo==0:
+    if saldo == 0:
         print("Não possui saldo na conta")
     elif numero_saques>=LIMITE_SAQUES:
         print("Quantidade de saques atingida 3")
@@ -36,15 +36,33 @@ def saque(valor):
         saldo-=valor
         numero_saques +=1
         historico += f"Saque:R${valor:.2f}\n"
+    print("========================")
     return saldo
         
 def extrato():
+    print("=========EXTRATO=========")
     print(historico)
     print(f"Saldo:R${saldo:.2f}")
-  
-deposito(900)
-saque(100)
-saque(100)
-saque(100)
-saque(100)
-extrato()
+    print("========================")
+    return 
+
+
+
+while True:
+    
+    print("==========MENU==========")
+    print("1-DEPOSITO")
+    print("2-SAQUE")
+    print("3-EXTRATO")
+    op = int(input("->"))
+
+    match(op):
+    
+        case 1:
+            valor = float(input("Quanto deseja depositar:"))
+            deposito(valor)
+        case 2:
+            valor = float(input("Quanto deseja sacar:"))
+            saque(valor)
+        case 3:
+            extrato()

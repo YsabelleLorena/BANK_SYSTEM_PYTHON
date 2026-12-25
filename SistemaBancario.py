@@ -5,6 +5,7 @@ historico = ""
 numero_saques=0
 LIMITE_SAQUES=3
  
+print("uhuuuuuuuuuuuuuuuuu")
 
 def deposito(valor):
     global saldo

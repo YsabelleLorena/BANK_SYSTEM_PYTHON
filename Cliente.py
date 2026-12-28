@@ -1,7 +1,8 @@
 class Cliente():
-    def __init__(self,endereco,contas):
+    def __init__(self,endereco):
         self.endereco = endereco
-        self.contas = contas
+        #lista de contas
+        self.contas = []
 
 def realizar_transacao(conta):
     pass

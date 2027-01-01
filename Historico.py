@@ -1,2 +1,2 @@
-def adicionar_transacao(transacao):
+def adicionar_transacao(self,transacao):
     pass

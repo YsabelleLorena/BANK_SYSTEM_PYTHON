@@ -4,9 +4,9 @@ class Cliente():
         #lista de contas
         self.contas = []
 
-def realizar_transacao(conta):
-    pass
+def realizar_transacao(self,conta,transacao):
+    transacao.registrar(conta)
 
-def adicionar_conta(conta,transacao):
-    pass
+def adicionar_conta(self,conta):
+    self.contas.append(conta)
     
